@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order | SweetCrumbs</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body class="order-page">
+
+<header>
+  <nav class="navbar">
+    <h1 class="logo">SweetCrumbs 🍰</h1>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="order.html" class="active">Order</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section>
+  <h2>🧾 Place Your Order</h2>
+  <p class="page-desc">Fill in your details and confirm your bakery order.</p>
+
+  <form>
+    <label>Name</label>
+    <input type="text" required>
+
+    <label>Phone Number</label>
+    <input type="tel" required>
+
+    <label>Delivery Address</label>
+    <textarea rows="4" required></textarea>
+
+    <label>Payment Method</label>
+    <select>
+      <option>Cash on Delivery</option>
+      <option>UPI</option>
+      <option>Card</option>
+    </select>
+
+    <button class="btn" type="button" onclick="placeOrder()">Confirm Order</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 SweetCrumbs Bakery</p>
+</footer>
+
+<script>
+function placeOrder() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  if (cart.length === 0) {
+    alert("Cart is empty!");
+    return;
+  }
+
+  alert("Processing payment... 💳");
+
+  setTimeout(() => {
+    alert("Payment Successful! 🎉");
+    localStorage.removeItem("cart");
+    window.location.href = "index.html";
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
